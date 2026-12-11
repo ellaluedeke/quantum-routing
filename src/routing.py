@@ -41,5 +41,6 @@ def route_circuit(
         "depth": compiled.depth(),
         "cx_count": compiled.count_ops().get("cx", 0),
         "swap_count": compiled.count_ops().get("swap", 0),
+        "operations": dict(compiled.count_ops()),
         "compile_time": elapsed,
     }

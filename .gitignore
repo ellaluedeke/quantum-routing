@@ -1,1 +1,7 @@
 .venv
+/output/
+__pycache__/
+/pilot-local.csv
+/quantum-report.*
+/quantum-report-final.*
+/study-findings.tex

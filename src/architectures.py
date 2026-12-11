@@ -1,42 +1,32 @@
+
 import networkx as nx
+from qiskit.transpiler import CouplingMap
 
 
-def heavy_hex_graph(rows: int = 3, cols: int = 3):
-    """
-    Construct a simplified heavy-hex-inspired
-    connectivity graph.
-
-    This is a synthetic graph, not an exact IBM
-    processor topology.
-    """
-    graph = nx.hexagonal_lattice_graph(rows, cols)
-
-    # Remove alternating edges to produce
-    # a sparser connectivity structure.
-    edges = list(graph.edges())
-
-    for i, edge in enumerate(edges):
-        if i % 3 == 0:
-            graph.remove_edge(*edge)
-
+def square_grid_graph():
+    graph = nx.grid_2d_graph(4, 5)
+    graph.remove_node((3, 4))  # Remove the last node to make it a 19-qubit graph
     return nx.convert_node_labels_to_integers(graph)
 
 
-def square_grid_graph(rows: int = 4, cols: int = 4):
-    """Construct a square-grid connectivity graph."""
-    graph = nx.grid_2d_graph(rows, cols)
-    return nx.convert_node_labels_to_integers(graph)
+def heavy_hex_graph(distance=3):
+    coupling_map = CouplingMap.from_heavy_hex(
+        distance=distance,
+        bidirectional=True
+    )
 
+    graph = nx.Graph()
+    graph.add_nodes_from(range(coupling_map.size()))
+    graph.add_edges_from(coupling_map.get_edges())
 
-if __name__ == "__main__":
-    heavy_hex = heavy_hex_graph()
-    grid = square_grid_graph()
+    return graph
 
-    for name, graph in [
-        ("Heavy-hex-inspired", heavy_hex),
-        ("Square grid", grid)
-    ]:
-        print(f"\n{name}")
-        print(f"Qubits: {graph.number_of_nodes()}")
-        print(f"Connections: {graph.number_of_edges()}")
-        print(f"Average degree: {sum(dict(graph.degree()).values()) / graph.number_of_nodes():.2f}")
+def describe_graph(name, graph):
+    degrees = dict(graph.degree())
+
+    print(f"\n{name}")
+    print(f"Qubits: {graph.number_of_nodes()}")
+    print(f"Connections: {graph.number_of_edges()}")
+    print(f"Average degree: {sum(degrees.values()) / len(degrees):.2f}")
+    print(f"Maximum degree: {max(degrees.values())}")
+    print(f"Connected: {nx.is_connected(graph)}")

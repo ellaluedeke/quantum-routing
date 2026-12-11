@@ -1,0 +1,12 @@
+networkx==3.7
+numpy==2.5.4
+stim==1.16.0
+PyMatching==2.4.0
+scipy==1.18.1
+matplotlib==3.11.2
+qiskit==1.2.1
+qiskit-aer==0.15.1
+qiskit-ibm-runtime==0.27.0
+rustworkx==0.18.1
+# The IBM Runtime transpiler plugins in 0.27 use pkg_resources.
+setuptools<81
